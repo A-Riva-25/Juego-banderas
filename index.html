@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Banderas del mundo</title>
+<meta name="claude:search" content="Juego de preguntas sobre banderas de 195 países, en español, pensado para el celular. Tiene cinco niveles, repaso de las banderas falladas, un álbum de progreso y una competencia por turnos de 2 a 4 jugadores con vidas. Cielo celeste, colinas verdes y banderas en mástiles. También: trivia de banderas, flag quiz, juego de países multijugador.">
+<meta name="theme-color" content="#58c4f6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Banderas">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
+<style>
+/* VOICE juego infantil, alegre
+   IDEA izar banderas en una colina
+   PICTURE la bandera enorme en su mástil, contra el cielo
+   COLOUR cielo #58c4f6, pasto #2f9e4f, tinta #12324a, amarillo sol #ffd23f
+   TYPE Baloo 2
+   LAYOUT celular: pregunta arriba, bandera al medio, respuestas al alcance del pulgar */
+@font-face{font-family:'Baloo 2';src:url(baloo2.woff2) format('woff2');font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--ink:#12324a;--sun:#ffd23f;--ok:#1d7f3c;--no:#c0322a;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#58c4f6;color:var(--ink);font:500 18px/1.35 'Baloo 2','Trebuchet MS',sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+:focus-visible{outline:4px solid #12324a;outline-offset:2px}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1:focus,h2:focus{outline:0}
+svg.ic{width:24px;height:24px;flex:none;fill:currentColor;vertical-align:middle}
+.bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#app{width:100%;max-width:620px;min-height:100%;min-height:100dvh;margin:0 auto;padding:calc(12px + var(--st)) max(14px,env(safe-area-inset-right,0px)) calc(14px + var(--sb)) max(14px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+h1{font-size:38px;font-weight:800;line-height:1;text-align:center;text-wrap:balance}
+h2{font-size:25px;font-weight:800;line-height:1.1;text-wrap:balance}
+.c{text-align:center}
+.masts{display:flex;justify-content:center;gap:16px;height:112px;margin-bottom:-12px;align-items:flex-end}
+.mast{width:82px;height:100%;border-left:6px solid #f7f9fb;box-shadow:-2px 0 0 #8fa9b8}
+.mast:nth-child(2){height:84%}
+.mast img{display:block;width:100%;margin-top:6px;transform-origin:left;animation:wave 3s ease-in-out infinite alternate}
+@keyframes wave{from{transform:skewY(-2deg)}to{transform:skewY(3deg)}}
+.go{background:var(--sun);border-radius:18px;min-height:58px;padding:8px 20px;font-size:21px;line-height:1.15;font-weight:800;box-shadow:0 5px 0 #b98b00;width:100%}
+.go small{display:block;font-size:16px;font-weight:500}
+.go.dark{background:var(--ink);color:#fff;box-shadow:0 5px 0 #061a29}
+.sm{background:#fff;border-radius:14px;min-height:48px;padding:4px 16px;font-weight:700;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:active{transform:translateY(3px)}
+.panel{background:#fff;border-radius:22px;padding:16px}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lv{background:#fff;border-radius:18px;padding:10px 14px;text-align:left;box-shadow:0 5px 0 #12324a40;font-size:16px;line-height:1.2}
+.lv b{display:block;font-size:22px;font-weight:800}
+.lv.leg{grid-column:1/-1;background:#12324a;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lv.leg b{color:var(--sun)}
+.stars{display:flex;gap:3px;margin-top:4px}
+.star{width:22px;height:22px;fill:#cbd5db}.leg .star{fill:#53728a}.star.on{fill:#f5b800}
+.big .star{width:60px;height:60px}.big{justify-content:center}
+.bar{height:14px;border-radius:7px;background:#d7e3ea;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.top{display:flex;align-items:center;gap:8px}
+.top .sm{padding:0 12px;min-width:48px}
+.mid{flex:1;text-align:center;font-weight:800;line-height:1.15}
+.mid small{display:block;font-size:15px;font-weight:700}
+.dots{display:flex;gap:4px;justify-content:center;margin-top:3px}
+.dots i{flex:1;max-width:22px;height:10px;border-radius:5px;background:#ffffffb0}
+.dots i.now{background:var(--ink)}.dots i.ok{background:var(--ok)}.dots i.no{background:var(--no);height:5px;align-self:center}
+.q{text-align:center}
+.pole{flex:1;min-height:150px;display:flex;align-items:center;justify-content:center}
+.pole div{width:min(330px,88%);border-left:9px solid #f7f9fb;box-shadow:-3px 0 0 #8fa9b8;padding:8px 0 24px}
+.pole img{display:block;width:100%;aspect-ratio:4/3;max-height:36vh;max-height:36dvh;object-fit:contain;object-position:left;filter:drop-shadow(0 3px 5px #12324a55)}
+.answers{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-top:auto}
+.answers.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ans{background:#fff;border-radius:16px;min-height:58px;padding:8px 10px;font-size:20px;line-height:1.1;font-weight:700;box-shadow:0 4px 0 #12324a60;overflow-wrap:break-word}
+.ans img{display:block;width:100%;height:clamp(70px,15.5vh,130px);object-fit:contain}
+.four .ans img{height:clamp(90px,23vh,190px)}
+.ans:disabled{color:var(--ink);cursor:default}
+.ans.good{background:var(--ok);color:#fff!important}.ans.bad{background:var(--no);color:#fff!important}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-radius:26px 26px 0 0;padding:18px 16px calc(18px + var(--sb));box-shadow:0 -6px 24px #12324a55;max-height:88vh;overflow:auto;animation:in .2s ease-out}
+.sheet>div{max-width:590px;margin:auto;display:grid;gap:10px}
+@keyframes in{from{transform:translateY(40px);opacity:0}}
+.ver{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;line-height:1.1}
+.ver .ic{width:36px;height:36px;border-radius:50%;padding:6px;color:#fff;background:var(--ok)}.ver.x .ic{background:var(--no)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{margin:0;font-size:16px;line-height:1.15;text-align:center}
+figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;margin-bottom:4px;box-shadow:0 0 0 1px #12324a40}
+figure small{display:block;font-size:14px}
+.tip{background:#fff4c9;border-radius:14px;padding:10px 12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .sm[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:6px}
+.seg button{background:#e3eff5;border-radius:14px;min-height:50px;font-weight:700}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0 10px 12px;border-left:8px solid var(--p);margin-top:10px}
+.pl label{font-size:15px;font-weight:700}
+.pl input,.pl select{display:block;width:100%;height:50px;border:2px solid #5d7a8c;border-radius:12px;background:#fff;padding:0 10px;font-size:18px}
+.hearts{display:inline-flex;gap:2px;color:var(--no);vertical-align:middle}.hearts .ic{width:20px;height:20px}.hearts .off{color:#b7c5ce}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 12px;border-radius:14px;background:#eef5f9;border-left:8px solid var(--p);margin-top:8px}
+.score b{overflow-wrap:anywhere}.score.out b{text-decoration:line-through;font-weight:500}.score small{grid-column:1/-1;font-size:15px}
+.turn{background:var(--p);color:#fff;border-radius:26px;padding:26px 18px;text-align:center}
+.turn h1{font-size:44px;overflow-wrap:anywhere}
+.mid .who{background:var(--p);color:#fff;border-radius:12px;padding:3px 10px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.push{margin-top:auto}
+@media(min-width:560px){h1{font-size:50px}.masts{height:150px}.mast{width:112px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-height:640px){.ans{min-height:50px;font-size:18px}.ans img{height:70px}.four .ans img{height:105px}h2{font-size:21px}#app{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg class="bg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#58c4f6"/><stop offset=".65" stop-color="#c9efff"/></linearGradient></defs><path fill="url(#s)" d="M0 0h1000v800H0z"/>
+<circle cx="900" cy="120" r="62" fill="#ffd23f"/><g fill="#fff" opacity=".8"><path d="M230 190a34 34 0 0 1 60-24 44 44 0 0 1 80 14 28 28 0 0 1 4 56H236a24 24 0 0 1-6-46z"/><path d="M600 290a26 26 0 0 1 46-18 34 34 0 0 1 62 10 22 22 0 0 1 2 44H604a18 18 0 0 1-4-36z"/></g>
+<path d="M0 470Q220 340 480 450T1000 400V800H0z" fill="#8bd38a"/><path d="M0 540Q300 400 620 500T1000 490V800H0z" fill="#4fb965"/><path d="M0 590Q420 480 1000 590V800H0z" fill="#2f9e4f"/></svg>
+<main id="app"><h1>Banderas del mundo</h1><p class="c">Cargando las banderas…</p></main>
+<script src="datos.js"></script>
+<script src="juego.js"></script>
+</body></html>
